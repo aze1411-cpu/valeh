@@ -445,32 +445,58 @@ em.bft{font-style:normal;font:800 10px/1 Inter,sans-serif;letter-spacing:.1em;ba
 .bfs .ft{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:22px}
 .bfs .ft a.p{background:var(--neon,#00c8ff);color:#021220;border-radius:999px;padding:13px 22px;font-weight:800;text-decoration:none;box-shadow:0 0 30px rgba(0,200,255,.35)}
 .bfs .ft small{color:var(--muted,#8ea4c4)}
+.bfi-ny h2{font-family:Inter,system-ui,sans-serif;font-weight:900;font-size:clamp(40px,10.5vw,124px);letter-spacing:-.035em}
+.bfi-ny .pct{font-family:Inter,system-ui,sans-serif;font-weight:900}
+.camp-ny .bfs h2{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em}
+.bfi i{position:absolute;top:-30px;color:#cfefff;opacity:.75;font-style:normal;pointer-events:none;animation:bfsnow linear infinite;text-shadow:0 0 8px rgba(0,200,255,.6)}
+@keyframes bfsnow{to{transform:translate3d(40px,110vh,0) rotate(220deg)}}
 @media (prefers-reduced-motion:reduce){.bfi *,.bfr{animation:none!important;opacity:1!important}}
 </style>
 <script>
 (function(){
-var END=Date.UTC(2026,10,30,20,0,0); /* 30.11.2026 24:00 Bakı */
-var ON=Date.now()<END;
-var M={299:219,399:249,449:249,699:499,899:649,1199:849,1499:1099};
+var CS=[
+ {id:'bf',S:0,E:Date.UTC(2026,10,30,20,0,0),pct:45,M:{299:219,399:249,449:249,699:499,899:649,1199:849,1499:1099}}, /* -> 30.11.2026 24:00 Bakı */
+ {id:'ny',S:Date.UTC(2026,10,30,20,0,0),E:Date.UTC(2026,11,31,20,0,0),pct:25,M:{299:239,399:299,449:339,699:549,899:699,1199:929,1499:1149}} /* 01.12 – 31.12.2026 24:00 Bakı */
+];
+var NOW=Date.now(),K=null,qc=(location.search.match(/[?&]camp=(\w+)/)||[])[1];
+CS.forEach(function(c){if(qc?c.id===qc:(NOW>=c.S&&NOW<c.E))K=c});
+var ON=!!K&&NOW<K.E;
+var END=K?K.E:0;
+var M=K?K.M:{};
 var L=(document.documentElement.lang||'az').slice(0,2);
-var T={
- az:{off:'ENDİRİM',rib:'<b>BLACK FRIDAY</b> · Saytlara 45%-ə qədər endirim · 26–30 noyabr',see:'Qiymətlər',left:'Bitməsinə',d:'gün',h:'saat',m:'dəq',s:'san',
+var TT={bf:{
+ az:{w1:'BLACK',w2:'FRIDAY',off:'ENDİRİM',rib:'<b>BLACK FRIDAY</b> · Saytlara 45%-ə qədər endirim · 26–30 noyabr',see:'Qiymətlər',left:'Bitməsinə',d:'gün',h:'saat',m:'dəq',s:'san',
   k:'26–30 noyabr',sub:'Saytlara <b>45%-ə qədər</b> endirim. Start paketi artıq <b>219 ₼</b>-dan.',b1:'Endirimli qiymətlər',b2:'Sayta keç',
   sk:'Black Friday · 26–30 noyabr',sh:'Bütün paketlərə <em>endirim</em>',ss:'13 sahənin hamısında Start, Plus və Premium endirimdədir. Endirim 30 noyabra qədər sifariş verənlər üçündür. Domen və hostinq qiymətə daxil deyil.',
   nh:'Sahə',wa:'WhatsApp-a “BF” yazın',fine:'Endirim 30.11.2026 saat 23:59-dək (Bakı vaxtı).',waT:'BF — Black Friday endirimi ilə sayt istəyirəm'},
- en:{off:'OFF',rib:'<b>BLACK FRIDAY</b> · Up to 45% off websites · Nov 26–30',see:'Prices',left:'Ends in',d:'days',h:'hrs',m:'min',s:'sec',
+ en:{w1:'BLACK',w2:'FRIDAY',off:'OFF',rib:'<b>BLACK FRIDAY</b> · Up to 45% off websites · Nov 26–30',see:'Prices',left:'Ends in',d:'days',h:'hrs',m:'min',s:'sec',
   k:'Nov 26–30',sub:'Up to <b>45% off</b> websites. The Start package now from <b>219 ₼</b>.',b1:'See sale prices',b2:'Go to site',
   sk:'Black Friday · Nov 26–30',sh:'Every package is <em>on sale</em>',ss:'Start, Plus and Premium are discounted in all 13 industries. The discount applies to orders placed by Nov 30. Domain and hosting are not included.',
   nh:'Industry',wa:'Send “BF” on WhatsApp',fine:'Offer valid until 30.11.2026, 23:59 (Baku time).',waT:'BF — I want a website with the Black Friday discount'},
- ru:{off:'СКИДКА',rib:'<b>BLACK FRIDAY</b> · Скидка на сайты до 45% · 26–30 ноября',see:'Цены',left:'До конца',d:'дн',h:'ч',m:'мин',s:'сек',
+ ru:{w1:'BLACK',w2:'FRIDAY',off:'СКИДКА',rib:'<b>BLACK FRIDAY</b> · Скидка на сайты до 45% · 26–30 ноября',see:'Цены',left:'До конца',d:'дн',h:'ч',m:'мин',s:'сек',
   k:'26–30 ноября',sub:'Скидка на сайты <b>до 45%</b>. Пакет Start теперь <b>от 219 ₼</b>.',b1:'Цены со скидкой',b2:'Перейти на сайт',
   sk:'Black Friday · 26–30 ноября',sh:'Скидка на <em>все пакеты</em>',ss:'Start, Plus и Premium со скидкой во всех 13 сферах. Скидка действует для заказов до 30 ноября. Домен и хостинг не входят в цену.',
   nh:'Сфера',wa:'Напишите «BF» в WhatsApp',fine:'Акция действует до 30.11.2026, 23:59 (по Баку).',waT:'BF — хочу сайт со скидкой Black Friday'}
-}[L]||null; if(!T)T={};
+},ny:{
+ az:{w1:'YENİ İL',w2:'HƏDİYYƏSİ',off:'ENDİRİM',rib:'<b>🎁 YENİ İL HƏDİYYƏSİ</b> · Saytlara 25%-ə qədər endirim · 1–31 dekabr',see:'Qiymətlər',left:'Bitməsinə',d:'gün',h:'saat',m:'dəq',s:'san',
+  k:'1–31 dekabr',sub:'Saytlara <b>25%-ə qədər</b> endirim. Start paketi artıq <b>239 ₼</b>-dan.',b1:'Endirimli qiymətlər',b2:'Sayta keç',
+  sk:'Yeni il hədiyyəsi · 1–31 dekabr',sh:'Yeni ilə <em>yeni saytla</em> gir',ss:'13 sahənin hamısında Start, Plus və Premium endirimdədir. Endirim 31 dekabra qədər sifariş verənlər üçündür. Domen və hostinq qiymətə daxil deyil.',
+  nh:'Sahə',wa:'WhatsApp-a “YENİ İL” yazın',fine:'Endirim 31.12.2026 saat 23:59-dək (Bakı vaxtı).',waT:'YENİ İL — Yeni il endirimi ilə sayt istəyirəm'},
+ en:{w1:'NEW YEAR',w2:'GIFT',off:'OFF',rib:'<b>🎁 NEW YEAR GIFT</b> · Up to 25% off websites · Dec 1–31',see:'Prices',left:'Ends in',d:'days',h:'hrs',m:'min',s:'sec',
+  k:'Dec 1–31',sub:'Up to <b>25% off</b> websites. The Start package now from <b>239 ₼</b>.',b1:'See sale prices',b2:'Go to site',
+  sk:'New Year gift · Dec 1–31',sh:'Start the new year with <em>a new website</em>',ss:'Start, Plus and Premium are discounted in all 13 industries. The discount applies to orders placed by Dec 31. Domain and hosting are not included.',
+  nh:'Industry',wa:'Send “NEW YEAR” on WhatsApp',fine:'Offer valid until 31.12.2026, 23:59 (Baku time).',waT:'NEW YEAR — I want a website with the New Year discount'},
+ ru:{w1:'НОВОГОДНИЙ',w2:'ПОДАРОК',off:'СКИДКА',rib:'<b>🎁 НОВОГОДНИЙ ПОДАРОК</b> · Скидка на сайты до 25% · 1–31 декабря',see:'Цены',left:'До конца',d:'дн',h:'ч',m:'мин',s:'сек',
+  k:'1–31 декабря',sub:'Скидка на сайты <b>до 25%</b>. Пакет Start теперь <b>от 239 ₼</b>.',b1:'Цены со скидкой',b2:'Перейти на сайт',
+  sk:'Новогодний подарок · 1–31 декабря',sh:'Встречайте новый год с <em>новым сайтом</em>',ss:'Start, Plus и Premium со скидкой во всех 13 сферах. Скидка действует для заказов до 31 декабря. Домен и хостинг не входят в цену.',
+  nh:'Сфера',wa:'Напишите «НОВЫЙ ГОД» в WhatsApp',fine:'Акция действует до 31.12.2026, 23:59 (по Баку).',waT:'НОВЫЙ ГОД — хочу сайт с новогодней скидкой'}
+}};
+var T=(K&&TT[K.id]&&(TT[K.id][L]||TT[K.id].az))||{};
 var f=function(n){return n.toLocaleString('en-US')};
 window.BF_ON=ON;
 window.BFP=function(v){if(!ON||!M[v])return f(v);return '<s class="bfo">'+f(v)+'</s><span class="bfn">'+f(M[v])+'</span>'};
 if(!ON)return;
+document.documentElement.classList.add('camp-'+K.id);
 var WA='https://wa.me/994709331108?text='+encodeURIComponent(T.waT);
 function left(){var s=Math.max(0,Math.floor((END-Date.now())/1000));return [Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60]}
 function pad(n){return n<10?'0'+n:''+n}
@@ -489,23 +515,26 @@ document.addEventListener('DOMContentLoaded',function(){
    NICHES.map(function(n){return '<tr><td><a href="paketler.html#'+n[0]+'">'+(n[1][L]||n[1].az)+'</a></td>'+n[2].map(function(p){return '<td><s>'+f(p)+'</s><b>'+f(M[p])+' ₼</b></td>'}).join('')+'</tr>'}).join('')+
    '</tbody></table></div><div class="ft"><a class="p" href="'+WA+'" target="_blank" rel="noopener">'+T.wa+'</a><small>'+T.fine+'</small></div></div>';
   hero.parentNode.insertBefore(sec,hero.nextSibling);
-  var seen=false;try{seen=sessionStorage.getItem('bfIntro')==='1'}catch(e){}
+  var IK='bfIntro'+K.id,seen=false;try{seen=sessionStorage.getItem(IK)==='1'}catch(e){}
   if(!seen&&!/[?&]nointro/.test(location.search)){
-   var o=document.createElement('div');o.className='bfi';o.setAttribute('role','dialog');o.setAttribute('aria-label','Black Friday');
-   o.innerHTML='<div class="g"></div><div class="glow"></div><button class="x" aria-label="Close">✕</button><div class="in"><div class="k">'+T.k+'</div><h2><span class="l1">BLACK</span><span class="l2">FRIDAY</span></h2><div class="pct"><span id="bfn">0</span>%<small>'+(T.off||'OFF')+'</small></div><p>'+T.sub+'</p><div class="cd">'+cdHTML()+'</div><div class="bt"><a class="p" href="#bf">'+T.b1+'</a><button class="s">'+T.b2+'</button></div></div>';
+   var o=document.createElement('div');o.className='bfi bfi-'+K.id;o.setAttribute('role','dialog');o.setAttribute('aria-label',T.w1+' '+T.w2);
+   var SN='';if(K.id==='ny'){for(var q=0;q<36;q++)SN+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;animation-delay:-'+(Math.random()*8).toFixed(2)+'s;animation-duration:'+(6+Math.random()*6).toFixed(2)+'s;font-size:'+(8+Math.random()*14).toFixed(0)+'px">❄</i>'}
+   o.innerHTML=SN+'<div class="g"></div><div class="glow"></div><button class="x" aria-label="Close">✕</button><div class="in"><div class="k">'+T.k+'</div><h2><span class="l1">'+T.w1+'</span><span class="l2">'+T.w2+'</span></h2><div class="pct"><span id="bfn">0</span>%<small>'+(T.off||'OFF')+'</small></div><p>'+T.sub+'</p><div class="cd">'+cdHTML()+'</div><div class="bt"><a class="p" href="#bf">'+T.b1+'</a><button class="s">'+T.b2+'</button></div></div>';
    document.body.appendChild(o);document.documentElement.style.overflow='hidden';
-   var close=function(){o.classList.add('out');document.documentElement.style.overflow='';try{sessionStorage.setItem('bfIntro','1')}catch(e){}setTimeout(function(){o.remove()},600)};
+   var close=function(){o.classList.add('out');document.documentElement.style.overflow='';try{sessionStorage.setItem(IK,'1')}catch(e){}setTimeout(function(){o.remove()},600)};
    o.querySelector('.x').onclick=close;o.querySelector('.s').onclick=close;o.querySelector('.p').onclick=function(){close()};
    document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-   var n=0,el=o.querySelector('#bfn');setTimeout(function(){var iv=setInterval(function(){n+=3;if(n>=45){n=45;clearInterval(iv)}el.textContent='-'+n},28)},900);
+   var n=0,el=o.querySelector('#bfn');setTimeout(function(){var iv=setInterval(function(){n+=K.pct>30?3:1;if(n>=K.pct){n=K.pct;clearInterval(iv)}el.textContent='-'+n},28)},900);
   }
  }
- var hp=function(){document.querySelectorAll('section.hero b').forEach(function(b){if(/^\s*299\s*₼\s*$/.test(b.textContent))b.innerHTML='<span class="bfn">219 ₼</span>'})};hp();setTimeout(hp,2500);
+ var hp=function(){document.querySelectorAll('section.hero b').forEach(function(b){if(/^\s*299\s*₼\s*$/.test(b.textContent))b.innerHTML='<span class="bfn">'+M[299]+' ₼</span>'})};hp();setTimeout(hp,2500);
  tick();setInterval(tick,1000);
 });
 })();
 </script>
 <!--BF-END-->
+
+
 
 
 
