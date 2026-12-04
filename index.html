@@ -599,7 +599,7 @@ section{padding-block:96px;position:relative}
     <div class="wrap">
       <div class="head">
         <span class="eyebrow">Showreel</span>
-        <h2>36 demo, <span class="grad">bir baxışda</span></h2>
+        <h2>39 demo, <span class="grad">bir baxışda</span></h2>
         <p class="lead">Bütün demolar bir-birinin ardınca. İstənilən nöqtəyə toxunun, həmin demoya keçin.</p>
       </div>
       <div class="reelbox">
@@ -608,7 +608,7 @@ section{padding-block:96px;position:relative}
         <div class="rctl">
           <button class="icb" id="rplay" aria-label="Dayandır"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
           <div class="ticks" id="ticks"></div>
-          <span class="cnt" id="rcnt">01 / 33</span>
+          <span class="cnt" id="rcnt">01 / 39</span>
         </div>
       </div>
     </div>
@@ -701,8 +701,7 @@ section{padding-block:96px;position:relative}
         <p class="lead">Vəziyyətinizi seçin və ödənişin necə bölündüyünü görün. Hansı yolu seçsəniz də, sayt canlıya çıxanda heç bir borcunuz qalmır.</p>
       </div>
       <div class="pway" id="pway" role="group" aria-label="Ödəniş yolu">
-        <button type="button" data-w="card" aria-pressed="true"><b><i>💳</i>Taksit kartım var</b><span>Birkart, Tamkart ilə aylara bölün</span></button>
-        <button type="button" data-w="stage" aria-pressed="false"><b><i>◔</i>Taksit kartım yoxdur</b><span>İş getdikcə hissə-hissə ödəyin</span></button>
+        <button type="button" data-w="stage" aria-pressed="true"><b><i>◔</i>Mərhələli ödəniş</b><span>İş getdikcə hissə-hissə ödəyin</span></button>
         <button type="button" data-w="grow" aria-pressed="false"><b><i>↗</i>Büdcəm azdır</b><span>Kiçikdən başlayın, sonra böyüdün</span></button>
       </div>
       <div class="pbox" id="pbox" aria-live="polite"></div>
@@ -776,7 +775,7 @@ section{padding-block:96px;position:relative}
   $("hplay").addEventListener("click",function(){hplay=!hplay;setPlayIcon(this,hplay)});
   $("stage").addEventListener("click",function(e){if(e.target.closest(".laptop"))window.open(url("premium",H[hi]),"_blank","noopener")});
 
-  /* showreel: 33 demo */
+  /* showreel */
   var R=[];N.forEach(function(x){T.forEach(function(t,j){R.push({t:t,k:x.k,b:x.b,n:x.n,tn:TN[j]})})});
   $("reel").innerHTML=R.map(function(r,i){return '<img src="'+img(r.t,r.k)+'" alt="'+r.b+' '+r.tn+'" loading="lazy" '+(i?'':'class="on"')+'>'}).join("");
   $("ticks").innerHTML=R.map(function(r){return '<button aria-label="'+r.b+' '+r.tn+'"></button>'}).join("");
@@ -868,7 +867,7 @@ section{padding-block:96px;position:relative}
   /* ===== Ödəniş yolları ===== */
   (function(){
     var PR=[399,899,1499],TNm=["Start","Plus","Premium"],ST=[[[50,"İşə başlayanda"],[50,"Canlıya çıxmazdan əvvəl"]],[[40,"İşə başlayanda"],[30,"Dizayn təsdiqlənəndə"],[30,"Canlıya çıxmazdan əvvəl"]],[[30,"İşə başlayanda"],[40,"Dizayn təsdiqlənəndə"],[30,"Canlıya çıxmazdan əvvəl"]]];
-    var way="card",tier=1,box=$("pbox");
+    var way="stage",tier=1,box=$("pbox");
     var fmt=function(n){return Math.round(n).toLocaleString("en-US")+" ₼"};
     function tiers(){return '<div class="ptier" role="group" aria-label="Paket">'+TNm.map(function(t,i){return '<button type="button" data-t="'+i+'" aria-pressed="'+(i===tier)+'">'+t+'</button>'}).join("")+'</div>'}
     function track(){var L=ST[tier],P=PR[tier],sum=0;return '<div class="ptrack">'+L.map(function(s,i){var v=i<L.length-1?Math.round(P*s[0]/100):P-sum;sum+=v;return '<div class="pseg" style="--w:'+s[0]+';--d:'+i+'"><div class="bar2"></div><b>'+s[0]+'%</b><small>'+s[1]+'<br><em>'+fmt(v)+'</em></small></div>'}).join("")+'</div>'}
@@ -879,9 +878,8 @@ section{padding-block:96px;position:relative}
           '<div class="stairs"><div class="st" style="--h:38%;--d:0"><small>Bu gün</small><b>Start</b><em>'+fmt(PR[0])+'</em></div><div class="st" style="--h:66%;--d:1"><small>İstədiyiniz vaxt</small><b>Plus-a keçid</b><em>+'+fmt(PR[1]-PR[0])+'</em></div><div class="st" style="--h:100%;--d:2"><small>Biznes böyüyəndə</small><b>Premium-a keçid</b><em>+'+fmt(PR[2]-PR[1])+'</em></div></div>'+
           '<p class="pnote">Ödədiyiniz pul itmir: daha böyük paketə keçəndə yalnız iki paket arasındakı fərqi ödəyirsiniz. Hər mərhələ də sayt yenilənməzdən əvvəl ödənilir, yəni borc yaranmır.</p>'}
       else{
-        h='<div class="ptop"><h3>'+(way==="card"?"Mərhələləri taksit kartı ilə ödəyin":"İş getdikcə hissə-hissə ödəyin")+'</h3>'+tiers()+'</div>'+track()+
-          (way==="card"?'<div class="pbank"><div><small>Siz</small><b>Banka aylarla, hissə-hissə ödəyirsiniz</b></div><span class="ar" aria-hidden="true">⇄</span><div><small>Ödəniş</small><b>Onlayn ödəniş linki ilə, kartınızla</b></div></div><p class="pnote">Birkart, Tamkart kimi taksit kartı ilə hər mərhələnin ödənişini aylara bölə bilərsiniz. Taksit bankla aranızdadır.</p>'
-                        :'<p class="pnote">Ödəniş işin gedişinə bağlıdır: başlayanda, dizaynı təsdiqləyəndə və sayt canlıya çıxmazdan əvvəl. Sayt hazır olana qədər onu test ünvanında görüb yoxlayırsınız.</p>')+end}
+        h='<div class="ptop"><h3>İş getdikcə hissə-hissə ödəyin</h3>'+tiers()+'</div>'+track()+
+          '<p class="pnote">Ödəniş işin gedişinə bağlıdır: başlayanda, dizaynı təsdiqləyəndə və sayt canlıya çıxmazdan əvvəl. Sayt hazır olana qədər onu test ünvanında görüb yoxlayırsınız.</p>'+end}
       box.innerHTML=h;
       [].forEach.call(box.querySelectorAll(".ptier button"),function(b){b.addEventListener("click",function(){tier=+b.dataset.t;render()})})}
     $("pway").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;way=b.dataset.w;
